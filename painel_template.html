@@ -894,6 +894,13 @@ h2[data-tip]::after,h3[data-tip]::after{color:var(--ouro);opacity:.85}
 <div class="aviso" id="aviso-fonte" style="margin-bottom:16px" hidden></div>
 <!-- VISÃO GERAL -->
 <section class="painel on" id="aba-visao">
+  <div class="secao" id="sec-nasa" hidden>
+    <h2 id="nasa-titulo">Chuva estimada pela NASA</h2>
+    <div class="desc">Referência para os meses em que a estação não mediu chuva.</div>
+    <div class="kpis" id="nasa-kpis"></div>
+    <div class="graf baixo" style="margin-top:14px"><canvas id="g-nasa"></canvas></div>
+    <div class="nota" id="nasa-nota" style="margin-top:8px"></div>
+  </div>
   <div class="secao" id="sec-kpi">
     <h2 id="kpi-titulo">Indicadores do período</h2>
     <div class="desc" id="kpi-desc"></div>
@@ -1245,7 +1252,7 @@ h2[data-tip]::after,h3[data-tip]::after{color:var(--ouro);opacity:.85}
 <div class="rodape"><span id="rodape-uf">Painel Climático INMET</span> · dados atualizados em <span id="atualizado"></span> · consultado em <span id="hoje"></span> · <button type="button" id="btn-fontes" class="fontes-btn">Base Científica utilizada</button>
   <dialog id="painel-fontes" class="fontes-painel" aria-labelledby="fontes-titulo">
     <div class="fontes-cabecalho"><div class="fontes-tit" id="fontes-titulo">Base Científica utilizada</div><button type="button" id="fontes-fechar" class="fontes-fechar" autofocus>Fechar</button></div>
-    <p class="fontes-nota">INMET: origem das séries meteorológicas. IAC, CIIAGRO e Embrapa: solos e clima. IPEF: aptidão de plantio. INPE e Censipam: focos de calor e eventos de fogo. NOAA: situação do El Niño. MORFO: leitura complementar, só por link. Nas páginas sem data identificada, [20--] indica apenas o século conhecido, sem atribuir um ano de publicação.</p>
+    <p class="fontes-nota">INMET: origem das séries meteorológicas. IAC, CIIAGRO e Embrapa: solos e clima. IPEF: aptidão de plantio. INPE e Censipam: focos de calor e eventos de fogo. NOAA: situação do El Niño. MORFO: leitura complementar, só por link. NASA POWER: chuva estimada, separada da medida. Nas páginas sem data identificada, [20--] indica apenas o século conhecido, sem atribuir um ano de publicação.</p>
     <div class="referencias-abnt" aria-label="Referências bibliográficas">
 <p class="ref-abnt">CENTRO GESTOR E OPERACIONAL DO SISTEMA DE PROTEÇÃO DA AMAZÔNIA. <b>Painel do Fogo</b>. [20--]. Disponível em: <a href="https://panorama.sipam.gov.br/painel-do-fogo/" target="_blank" rel="noopener">https://panorama.sipam.gov.br/painel-do-fogo/</a>. Acesso em: 17 set. 2026.</p>
 <p class="ref-abnt">CENTRO INTEGRADO DE INFORMAÇÕES AGROMETEOROLÓGICAS. <b>CIIAGRO</b>. [20--]. Disponível em: <a href="https://www.ciiagro.sp.gov.br/" target="_blank" rel="noopener">https://www.ciiagro.sp.gov.br/</a>. Acesso em: 16 set. 2026.</p>
@@ -1256,6 +1263,7 @@ h2[data-tip]::after,h3[data-tip]::after{color:var(--ouro);opacity:.85}
 <p class="ref-abnt">INSTITUTO NACIONAL DE METEOROLOGIA. <b>Tempo</b>: consulta de dados meteorológicos. [20--]. Disponível em: <a href="https://tempo.inmet.gov.br/" target="_blank" rel="noopener">https://tempo.inmet.gov.br/</a>. Acesso em: 16 set. 2026.</p>
 <p class="ref-abnt">INSTITUTO NACIONAL DE PESQUISAS ESPACIAIS. <b>Programa Queimadas</b>. [20--]. Disponível em: <a href="https://terrabrasilis.dpi.inpe.br/queimadas/portal/" target="_blank" rel="noopener">https://terrabrasilis.dpi.inpe.br/queimadas/portal/</a>. Acesso em: 16 set. 2026.</p>
 <p class="ref-abnt">MORFO. <b>El Niño 2026-2027 Explorer</b>. 2026. Disponível em: <a href="https://www.morfo.rest/el-nino-explorer" target="_blank" rel="noopener">https://www.morfo.rest/el-nino-explorer</a>. Acesso em: 30 dez. 2026.</p>
+<p class="ref-abnt">NATIONAL AERONAUTICS AND SPACE ADMINISTRATION. Langley Research Center. <b>Prediction Of Worldwide Energy Resources (POWER)</b>. [20--]. Disponível em: <a href="https://power.larc.nasa.gov/" target="_blank" rel="noopener">https://power.larc.nasa.gov/</a>. Acesso em: 30 dez. 2026.</p>
 <p class="ref-abnt">NATIONAL OCEANIC AND ATMOSPHERIC ADMINISTRATION. Climate Prediction Center. <b>ENSO diagnostic discussion</b>. 10 dez. 2026. Disponível em: <a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml" target="_blank" rel="noopener">https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml</a>. Acesso em: 30 dez. 2026.</p>
 <p class="ref-abnt">NATIONAL OCEANIC AND ATMOSPHERIC ADMINISTRATION. Climate Prediction Center. <b>Oceanic Niño Index (ONI)</b>. [20--]. Disponível em: <a href="https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt" target="_blank" rel="noopener">https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt</a>. Acesso em: 30 dez. 2026.</p>
 <p class="ref-abnt">NUNES, J. R. S.; SOARES, R. V.; BATISTA, A. C.. FMA+ – um novo índice de perigo de incêndios florestais para o estado do Paraná, Brasil. <b>Floresta</b>, Curitiba, v. 36, n. 1, 2006. DOI: 10.5380/rf.v36i1.5509. Disponível em: <a href="https://revistas.ufpr.br/floresta/article/view/5509" target="_blank" rel="noopener">https://revistas.ufpr.br/floresta/article/view/5509</a>. Acesso em: 16 set. 2026.</p>
@@ -1271,6 +1279,7 @@ h2[data-tip]::after,h3[data-tip]::after{color:var(--ouro);opacity:.85}
     <div class="nota">Escolha o que entra no relatório. Cada bloco vira uma página A4 paisagem com os filtros atuais.</div>
     <div class="ops">
       <label><input type="checkbox" checked data-sec="sec-kpi"> Indicadores do período</label>
+      <label><input type="checkbox" data-sec="sec-nasa"> Chuva estimada pela NASA (só com uma estação escolhida)</label>
       <label><input type="checkbox" checked data-sec="sec-vg1,sec-vg2"> Chuva e temperatura por mês</label>
       <label><input type="checkbox" data-sec="sec-vg3,sec-vg4"> Dias de chuva/geada/calor · umidade e radiação</label>
       <label><input type="checkbox" checked data-sec="sec-mensal"> Comparativo mensal entre anos</label>
@@ -1634,7 +1643,7 @@ function render(){
   const V=VARS[S.var];
   $('resumo-filtro').textContent=`${nomeEst()} · ${V.rot} · ${S.anos.join(', ')} · ${perTexto()}`;
   renderAvisoFonte();
-  if(S.aba==='visao') renderVisao();
+  if(S.aba==='visao'){ renderVisao(); renderNasa(); }
   if(S.aba==='mensal') renderMensal();
   if(S.aba==='serie'){renderSerie();renderDiario();}
   if(S.aba==='espacial'){renderMapa();renderMapasCmp();}
@@ -2638,6 +2647,41 @@ function renderPrevMapa(){ const canvas=$('mapa-prev'), W=canvas.width,H=canvas.
 $('mapa-prev').addEventListener('mousemove',e=>{ if(!PREV_P) return; const c=$('mapa-prev'); const r=c.getBoundingClientRect(); const x=(e.clientX-r.left)*c.width/r.width, y=(e.clientY-r.top)*c.height/r.height; let best=null,bd=1e9; PREV_P.forEach((p,i)=>{const d=(p.x-x)**2+(p.y-y)**2; if(d<bd){bd=d;best=i;}}); const tip=$('prev-tip'); if(best!=null&&bd<400){const p=PREV_P[best]; tip.style.display='block'; tip.style.left=(e.clientX-r.left)+'px'; tip.style.top=(e.clientY-r.top)+'px'; tip.innerHTML=`<b>${p.r.ico} ${esc_(p.s.name)}</b><br>${fmt(p.r.tmin,0)}° / ${fmt(p.r.tmax,0)}° · umid. mín. ${fmt(p.r.umin,0)}%<br>${esc_(p.r.txt)}`;} else tip.style.display='none'; });
 $('mapa-prev').addEventListener('click',()=>{ if(!PREV_P) return; const tip=$('prev-tip'); if(tip.style.display!=='block') return; const nm=tip.querySelector('b').textContent.replace(/^\S+\s/,''); const p=PREV_P.find(q=>q.s.name===nm); if(p){PV.est=p.s.code;renderPrev();} });
 $('mapa-prev').addEventListener('mouseleave',()=>$('prev-tip').style.display='none');
+
+// ============ CHUVA ESTIMADA (NASA POWER) ============
+// Consulta ao vivo, no ponto da estação. Nunca entra nos indicadores: fica sempre separada do medido.
+const NASA={}, NASA_PEND={};
+async function nasaChuva(s){
+  if(NASA[s.code]) return NASA[s.code]; if(NASA_PEND[s.code]) return NASA_PEND[s.code];
+  const h=new Date(), fim=`${h.getFullYear()}${String(h.getMonth()+1).padStart(2,'0')}${String(h.getDate()).padStart(2,'0')}`;
+  NASA_PEND[s.code]=(async()=>{ try{
+    const r=await fetch(`https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR&community=AG&longitude=${s.lon}&latitude=${s.lat}&start=${ANOS[0]}0101&end=${fim}&format=JSON`);
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const p=(await r.json()).properties.parameter.PRECTOTCORR, m={}, n={}; let ult=null;
+    Object.entries(p).forEach(([d,v])=>{ if(v<0) return; const k=d.slice(0,4)+'-'+d.slice(4,6); m[k]=(m[k]||0)+v; n[k]=(n[k]||0)+1; ult=d; });
+    if(!ult) throw new Error('sem dados');
+    const cheio=k=>n[k]===new Date(+k.slice(0,4),+k.slice(5),0).getDate();
+    const par=Object.keys(m).filter(cheio).map(k=>[vm(s.code,k,'prec'),m[k]]).filter(x=>x[0]!=null);
+    return NASA[s.code]={m,n,ult,cheio,par:par.length,erro:par.length>=12?par.reduce((a,x)=>a+Math.abs(x[1]-x[0]),0)/par.length:null,media:par.length?par.reduce((a,x)=>a+x[0],0)/par.length:null};
+  } finally { delete NASA_PEND[s.code]; } })();
+  return NASA_PEND[s.code];
+}
+async function renderNasa(){
+  const sec=$('sec-nasa'), codes=codigos(); if(codes.length!==1){ sec.hidden=true; return; }
+  const s=EST.find(x=>x.code===codes[0]), fim=ultBase(), falta=(ultDia(s,1)??-1)<fim-3; sec.hidden=false;
+  if(falta) $('sec-kpi').before(sec); else $('sec-kpi').after(sec);
+  $('nasa-titulo').textContent=`Chuva estimada pela NASA · ${s.name}`;
+  let N; if(!NASA[s.code]){ $('nasa-kpis').innerHTML=''; $('nasa-nota').textContent='Buscando a estimativa da NASA…'; }
+  try{ N=await nasaChuva(s); }catch(e){ if(codigos()[0]===s.code){ $('nasa-kpis').innerHTML=''; $('nasa-nota').textContent='Não foi possível consultar a NASA agora. Verifique a internet e recarregue a página.'; if(CH['g-nasa']){CH['g-nasa'].destroy(); delete CH['g-nasa'];} } return; }
+  if(codigos().length!==1||codigos()[0]!==s.code) return;
+  const ano=+N.ult.slice(0,4), f=S.anos.length?+anoFoco():ano, yms=[...Array(12).keys()].map(i=>`${f}-${String(i+1).padStart(2,'0')}`), med=yms.map(k=>vm(s.code,k,'prec')), est=yms.map(k=>N.m[k]??null);
+  const dt=`${N.ult.slice(6)}/${N.ult.slice(4,6)}/${N.ult.slice(0,4)}`;
+  const mostra=yms.filter(k=>N.m[k]!=null).slice(-4);
+  $('nasa-kpis').innerHTML=mostra.map(k=>{ const a=vm(s.code,k,'prec'); return enCard(`${MESES[+k.slice(5)-1]} ${f}${N.cheio(k)?'':` (até dia ${N.n[k]})`}`,'≈ '+fmt(N.m[k],0),' mm','chuva',a==null?'estimado; estação sem medição':`estação mediu ${fmt(a,0)} mm`); }).join('');
+  chart('g-nasa',{type:'bar',data:{labels:MESES,datasets:[{label:'Medido pela estação (INMET)',data:med,backgroundColor:'#6A93B5',borderRadius:4},{label:'Estimado (NASA)',data:est,backgroundColor:'#D9B45A',borderRadius:4}]},options:{maintainAspectRatio:false,scales:{y:{beginAtZero:true,grid:gridOpt,title:{display:true,text:`Chuva em ${f} (mm)`}},x:{grid:{display:false}}},plugins:{legend:{position:'bottom'}}}});
+  const susp=yms.filter((k,i)=>med[i]!=null&&med[i]<5&&N.cheio(k)&&N.m[k]>=40).map(k=>MESES[+k.slice(5)-1].toLowerCase());
+  $('nasa-nota').innerHTML=(susp.length?`<b>Atenção: a estação registrou quase zero em ${susp.join(' e ')} de ${f}, mas a NASA estima 40 mm ou mais.</b> Pode ser pluviômetro entupido. `:'')+`Estimativa por modelo e satélite, com dados até ${dt}. ${N.erro!=null?`Nesta estação, comparada com ${N.par} meses medidos, errou em média ${fmt(N.erro,0)} mm por mês (média medida: ${fmt(N.media,0)} mm).`:'Não há meses medidos suficientes aqui para calcular o erro.'} Use como ordem de grandeza. Não entra nos indicadores, no comparativo nem no ranking. Fonte: NASA POWER.`;
+}
 
 // ============ EL NIÑO ============
 const ENSO = JSON.parse(document.getElementById('enso-dados').textContent);
