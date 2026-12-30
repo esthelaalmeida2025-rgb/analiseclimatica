@@ -31,9 +31,9 @@ jobs:
           msg="Atualização automática $(date +%d/%m/%Y)"
           # os arquivos que alimentam a geração; se um deles mudar durante a
           # execução, o painel aqui já nasceu velho e não deve ser publicado
-          fontes="atualizar.py painel_template.html aptidao.json solos.json sp.json mg.json previsao.json"
+          fontes="atualizar.py painel_template.html aptidao.json solos.json sp.json mg.json previsao.json enso.json"
 
-          git add mensal_*.json docs
+          git add mensal_*.json enso.json docs
           if git diff --cached --quiet; then
             echo "Nada mudou — nada a publicar."
             exit 0
@@ -56,7 +56,7 @@ jobs:
               exit 1
             fi
             git reset --soft origin/main
-            git add mensal_*.json docs
+            git add mensal_*.json enso.json docs
             if git diff --cached --quiet; then
               echo "Depois de reposicionar, não sobrou diferença — nada a publicar."
               exit 0

@@ -181,15 +181,23 @@ def calcular_fma(insumos):
     insumos: lista [dia, umidade_13h (%), vento_13h (m/s), chuva_do_dia (mm)], em ordem.
     Devolve [dia, FMA, FMA+]. A restrição por chuva segue Soares: até 2,4 mm não altera;
     2,5 a 4,9 abate 30% do acumulado; 5,0 a 9,9 abate 60%; 10,0 a 12,9 abate 80%;
-    acima de 12,9 zera e o dia não soma. Dia sem leitura das 13 h interrompe a soma
+    acima de 12,9 zera e o dia não soma. Com mais de 2 dias seguidos sem leitura de chuva o
+    acumulado deixa de ser confiável: sai como None até uma chuva acima de 12,9 mm zerar a conta. Dia sem leitura das 13 h interrompe a soma
     (entra como None) e o acumulado segue de onde parou.
     """
     fma = fmap = 0.0
+    sem_chuva, valido = 0, True
     saida = []
     for dia, umid, vel, prec in sorted(insumos, key=lambda x: x[0]):
-        if prec is not None:
+        if prec is None:
+            sem_chuva += 1
+            if sem_chuva > 2:
+                valido = False
+        else:
+            sem_chuva = 0
             if prec > 12.9:
                 fma = fmap = 0.0
+                valido = True
                 saida.append([dia, round(fma, 2), round(fmap, 2)])
                 continue
             for lim, fator in ((10.0, 0.20), (5.0, 0.40), (2.5, 0.70)):
@@ -202,7 +210,7 @@ def calcular_fma(insumos):
         termo = 100.0 / float(umid)
         fma += termo
         fmap += termo * math.exp(0.04 * float(vel or 0.0))
-        saida.append([dia, round(fma, 2), round(fmap, 2)])
+        saida.append([dia, round(fma, 2), round(fmap, 2)] if valido else [dia, None, None])
     return saida
 
 
@@ -213,6 +221,44 @@ def ler_opcional(nome, padrao):
         return open(caminho, encoding='utf-8').read()
     log('aviso:', nome, 'não encontrado — a aba correspondente fica vazia')
     return padrao
+
+
+SEAS = ['DJF', 'JFM', 'FMA', 'MAM', 'AMJ', 'MJJ', 'JJA', 'JAS', 'ASO', 'SON', 'OND', 'NDJ']
+URL_ONI = 'https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt'
+
+
+def ler_oni(txt):
+    """Lê o arquivo do índice ONI (colunas SEAS YR TOTAL ANOM) a partir de ANO_INICIAL."""
+    oni = []
+    for linha in txt.splitlines():
+        p = linha.split()
+        if len(p) == 4 and p[0] in SEAS and p[1].isdigit() and int(p[1]) >= ANO_INICIAL:
+            v = float(p[3])
+            if abs(v) > 5:
+                raise ValueError(f'ONI fora da faixa: {linha}')
+            oni.append([p[0], int(p[1]), v])
+    return oni
+
+
+def atualizar_oni():
+    """Atualiza o ONI em enso.json. Se a NOAA não responder ou vier incompleto, mantém o que existe.
+
+    O bloco 'boletim' (probabilidades da NOAA) é texto e só muda à mão, uma vez por mês.
+    """
+    cam = os.path.join(BUILD, 'enso.json')
+    try:
+        atual = json.load(open(cam, encoding='utf-8'))
+        req = urllib.request.Request(URL_ONI, headers={'User-Agent': 'Mozilla/5.0 (painel-climatico)'})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            oni = ler_oni(r.read().decode('ascii', 'ignore'))
+        if len(oni) < len(atual['oni']):
+            raise ValueError(f"arquivo com {len(oni)} trimestres, menos que os {len(atual['oni'])} já guardados")
+        atual['oni'] = oni
+        with open(cam, 'w', encoding='utf-8') as f:
+            json.dump(atual, f, ensure_ascii=False, indent=1)
+        log('ONI atualizado até', oni[-1][0], oni[-1][1])
+    except Exception as e:
+        log(f'AVISO: ONI não atualizado ({e}); mantendo o que já existe')
 
 
 def montar_html(anos_ok, anos_faltantes):
@@ -250,6 +296,7 @@ def montar_html(anos_ok, anos_faltantes):
     t = t.replace('__APT__', open(os.path.join(BUILD, 'aptidao.json'), encoding='utf-8').read())
     t = t.replace('__SOLOS__', ler_opcional('solos.json', '{}'))
     t = t.replace('__PREV__', ler_opcional('previsao.json', '{"meta":null,"estacoes":{}}'))
+    t = t.replace('__ENSO__', ler_opcional('enso.json', '{"oni":[],"boletim":null}'))
     os.makedirs(DOCS, exist_ok=True)
     open(os.path.join(DOCS, 'index.html'), 'w', encoding='utf-8').write(t)
     # CSV mensal consolidado (SP + MG)
@@ -304,6 +351,7 @@ def main():
             faltantes.append(ano)
     if not ok:
         sys.exit('nenhum ano disponível')
+    atualizar_oni()
     montar_html(ok, faltantes)
 
 

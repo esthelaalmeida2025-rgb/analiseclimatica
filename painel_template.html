@@ -886,10 +886,12 @@ h2[data-tip]::after,h3[data-tip]::after{color:var(--ouro);opacity:.85}
   <button class="aba" data-aba="solos">Solos (IAC/Embrapa)</button>
   <button class="aba" data-aba="previsao">Previsão INMET</button>
   <button class="aba" data-aba="queimadas">Queimadas</button>
+  <button class="aba" data-aba="elnino">El Niño</button>
   <button class="aba" data-aba="notas">Análise e PDF</button>
 </nav>
 
 <main>
+<div class="aviso" id="aviso-fonte" style="margin-bottom:16px" hidden></div>
 <!-- VISÃO GERAL -->
 <section class="painel on" id="aba-visao">
   <div class="secao" id="sec-kpi">
@@ -1187,6 +1189,41 @@ h2[data-tip]::after,h3[data-tip]::after{color:var(--ouro);opacity:.85}
   </div>
 </section>
 
+<!-- EL NIÑO -->
+<section class="painel" id="aba-elnino">
+  <div class="secao" id="sec-en-agora">
+    <h2>El Niño agora</h2>
+    <div class="desc" id="en-agora-desc"></div>
+    <div class="kpis" id="en-kpis-agora"></div>
+    <div class="graf baixo" style="margin-top:16px"><canvas id="g-en-oni"></canvas></div>
+    <div class="nota" style="margin-top:8px">Índice ONI da NOAA: média de três meses do desvio de temperatura do mar no Pacífico central (região Niño 3.4). A partir de +0,5 °C o mar está em condição de El Niño; a partir de −0,5 °C, de La Niña.</div>
+  </div>
+  <div class="secao" id="sec-en-estacao">
+    <h2 id="en-est-titulo">O que o último El Niño fez aqui</h2>
+    <div class="desc">Safra 2023/24 (outubro a março, El Niño com pico de +2,0 °C) comparada com a média das outras safras do painel, e o que já foi medido na safra 2026/27.</div>
+    <div class="kpis" id="en-kpis-est"></div>
+    <div class="aviso" id="en-leitura" style="margin-top:14px"></div>
+    <div class="graf" style="margin-top:14px"><canvas id="g-en-mes"></canvas></div>
+    <div id="en-explorer" style="margin-top:14px"></div>
+  </div>
+  <div class="secao" id="sec-en-mapa">
+    <h2 id="en-mapa-titulo">Mapa do desvio por estação</h2>
+    <div class="desc">Cada círculo é uma estação com dados suficientes. Clique em um círculo para abrir a estação.</div>
+    <div class="controles">
+      <div class="seg" id="seg-en-safra"><button class="on" data-s="2023">2023/24 (El Niño)</button><button data-s="2026">2026/27 até agora</button></div>
+      <div class="seg" id="seg-en-var"><button class="on" data-v="prec">Chuva</button><button data-v="tmed">Temperatura</button></div>
+      <span class="nota" id="en-mapa-cont"></span>
+    </div>
+    <div class="mapa-canvas" style="max-width:980px"><canvas id="mapa-en" width="900" height="720" style="cursor:pointer"></canvas></div>
+  </div>
+  <div class="secao" id="sec-en-tab">
+    <h2>Todas as estações</h2>
+    <div class="desc">Clique no cabeçalho para ordenar e na linha para abrir a estação. O link leva ao El Niño Explorer da MORFO já no ponto da estação.</div>
+    <div class="rolagem" style="max-height:620px"><table class="calor esq" id="tab-en"></table></div>
+    <div class="nota" style="margin-top:10px"><b>Como ler.</b> A comparação usa só meses medidos: cada mês precisa de pelo menos três outras safras como referência, e a safra 2023/24 precisa de quatro meses válidos. A referência são as safras 2020/21, 2021/22, 2022/23, 2024/25 e 2025/26, das quais três foram de La Niña. O painel tem um único El Niño completo, então isto descreve o que aconteceu em 2023/24 e não prevê a safra 2026/27.</div>
+  </div>
+</section>
+
 <!-- NOTAS -->
 <section class="painel" id="aba-notas">
   <div class="secao">
@@ -1208,7 +1245,7 @@ h2[data-tip]::after,h3[data-tip]::after{color:var(--ouro);opacity:.85}
 <div class="rodape"><span id="rodape-uf">Painel Climático INMET</span> · dados atualizados em <span id="atualizado"></span> · consultado em <span id="hoje"></span> · <button type="button" id="btn-fontes" class="fontes-btn">Base Científica utilizada</button>
   <dialog id="painel-fontes" class="fontes-painel" aria-labelledby="fontes-titulo">
     <div class="fontes-cabecalho"><div class="fontes-tit" id="fontes-titulo">Base Científica utilizada</div><button type="button" id="fontes-fechar" class="fontes-fechar" autofocus>Fechar</button></div>
-    <p class="fontes-nota">INMET: origem das séries meteorológicas. IAC, CIIAGRO e Embrapa: solos e clima. IPEF: aptidão de plantio. INPE e Censipam: focos de calor e eventos de fogo. Nas páginas sem data identificada, [20--] indica apenas o século conhecido, sem atribuir um ano de publicação.</p>
+    <p class="fontes-nota">INMET: origem das séries meteorológicas. IAC, CIIAGRO e Embrapa: solos e clima. IPEF: aptidão de plantio. INPE e Censipam: focos de calor e eventos de fogo. NOAA: situação do El Niño. MORFO: leitura complementar, só por link. Nas páginas sem data identificada, [20--] indica apenas o século conhecido, sem atribuir um ano de publicação.</p>
     <div class="referencias-abnt" aria-label="Referências bibliográficas">
 <p class="ref-abnt">CENTRO GESTOR E OPERACIONAL DO SISTEMA DE PROTEÇÃO DA AMAZÔNIA. <b>Painel do Fogo</b>. [20--]. Disponível em: <a href="https://panorama.sipam.gov.br/painel-do-fogo/" target="_blank" rel="noopener">https://panorama.sipam.gov.br/painel-do-fogo/</a>. Acesso em: 17 set. 2026.</p>
 <p class="ref-abnt">CENTRO INTEGRADO DE INFORMAÇÕES AGROMETEOROLÓGICAS. <b>CIIAGRO</b>. [20--]. Disponível em: <a href="https://www.ciiagro.sp.gov.br/" target="_blank" rel="noopener">https://www.ciiagro.sp.gov.br/</a>. Acesso em: 16 set. 2026.</p>
@@ -1218,6 +1255,9 @@ h2[data-tip]::after,h3[data-tip]::after{color:var(--ouro);opacity:.85}
 <p class="ref-abnt">INSTITUTO NACIONAL DE METEOROLOGIA. <b>Dados históricos anuais</b>. [20--]. Disponível em: <a href="https://portal.inmet.gov.br/dadoshistoricos" target="_blank" rel="noopener">https://portal.inmet.gov.br/dadoshistoricos</a>. Acesso em: 16 set. 2026.</p>
 <p class="ref-abnt">INSTITUTO NACIONAL DE METEOROLOGIA. <b>Tempo</b>: consulta de dados meteorológicos. [20--]. Disponível em: <a href="https://tempo.inmet.gov.br/" target="_blank" rel="noopener">https://tempo.inmet.gov.br/</a>. Acesso em: 16 set. 2026.</p>
 <p class="ref-abnt">INSTITUTO NACIONAL DE PESQUISAS ESPACIAIS. <b>Programa Queimadas</b>. [20--]. Disponível em: <a href="https://terrabrasilis.dpi.inpe.br/queimadas/portal/" target="_blank" rel="noopener">https://terrabrasilis.dpi.inpe.br/queimadas/portal/</a>. Acesso em: 16 set. 2026.</p>
+<p class="ref-abnt">MORFO. <b>El Niño 2026-2027 Explorer</b>. 2026. Disponível em: <a href="https://www.morfo.rest/el-nino-explorer" target="_blank" rel="noopener">https://www.morfo.rest/el-nino-explorer</a>. Acesso em: 30 dez. 2026.</p>
+<p class="ref-abnt">NATIONAL OCEANIC AND ATMOSPHERIC ADMINISTRATION. Climate Prediction Center. <b>ENSO diagnostic discussion</b>. 10 dez. 2026. Disponível em: <a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml" target="_blank" rel="noopener">https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml</a>. Acesso em: 30 dez. 2026.</p>
+<p class="ref-abnt">NATIONAL OCEANIC AND ATMOSPHERIC ADMINISTRATION. Climate Prediction Center. <b>Oceanic Niño Index (ONI)</b>. [20--]. Disponível em: <a href="https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt" target="_blank" rel="noopener">https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt</a>. Acesso em: 30 dez. 2026.</p>
 <p class="ref-abnt">NUNES, J. R. S.; SOARES, R. V.; BATISTA, A. C.. FMA+ – um novo índice de perigo de incêndios florestais para o estado do Paraná, Brasil. <b>Floresta</b>, Curitiba, v. 36, n. 1, 2006. DOI: 10.5380/rf.v36i1.5509. Disponível em: <a href="https://revistas.ufpr.br/floresta/article/view/5509" target="_blank" rel="noopener">https://revistas.ufpr.br/floresta/article/view/5509</a>. Acesso em: 16 set. 2026.</p>
 <p class="ref-abnt">SOARES, R. V.. Desempenho da “Fórmula de Monte Alegre”: índice brasileiro de perigo de incêndios florestais. <b>Cerne</b>, Lavras, v. 4, n. 1, p. 87–99, 1998. Disponível em: <a href="https://cerne.ufla.br/site/index.php/CERNE/article/download/602/512/2155" target="_blank" rel="noopener">https://cerne.ufla.br/site/index.php/CERNE/article/download/602/512/2155</a>. Acesso em: 16 set. 2026.</p>
     </div>
@@ -1246,6 +1286,8 @@ h2[data-tip]::after,h3[data-tip]::after{color:var(--ouro);opacity:.85}
       <label><input type="checkbox" data-sec="sec-solos-est"> Solos — tabela solo × clima × aptidão</label>
       <label><input type="checkbox" data-sec="sec-prev-cards"> Previsão INMET — cartões</label>
       <label><input type="checkbox" data-sec="sec-prev-mapa,sec-prev-tab"> Previsão INMET — mapa e alertas</label>
+      <label><input type="checkbox" data-sec="sec-en-agora,sec-en-estacao"> El Niño — situação e estação</label>
+      <label><input type="checkbox" data-sec="sec-en-mapa,sec-en-tab"> El Niño — mapa e tabela</label>
     </div>
     <div id="progresso"></div>
     <div class="acoes"><button class="btn" id="pdf-cancel">Cancelar</button><button class="btn cheio" id="pdf-go">Gerar</button></div>
@@ -1258,6 +1300,7 @@ h2[data-tip]::after,h3[data-tip]::after{color:var(--ouro);opacity:.85}
 <script id="apt-dados" type="application/json">__APT__</script>
 <script id="solos-dados" type="application/json">__SOLOS__</script>
 <script id="prev-dados" type="application/json">__PREV__</script>
+<script id="enso-dados" type="application/json">__ENSO__</script>
 <script>
 // ============ DADOS ============
 const D = JSON.parse(document.getElementById('dados').textContent);
@@ -1354,6 +1397,25 @@ function mediaOutros(codes, v, anoFoco){ const md=parcial(codes,anoFoco,v); cons
 // média histórica mensal (climatologia) de um mês (0-11)
 function climMes(codes, m, v, excluir){ const vals=ANOS.filter(a=>a!==excluir).map(a=>vmG(codes,`${a}-${String(m+1).padStart(2,'0')}`,v)).filter(x=>x!=null); return vals.length?vals.reduce((p,q)=>p+q,0)/vals.length:null; }
 function minMaxMes(codes,m,v){ const vals=ANOS.map(a=>vmG(codes,`${a}-${String(m+1).padStart(2,'0')}`,v)).filter(x=>x!=null); return vals.length?[Math.min(...vals),Math.max(...vals)]:[null,null]; }
+
+// ============ ATÉ ONDE VÃO OS DADOS ============
+// último dia (índice) em que a estação mediu a grandeza: 1 = chuva, 4 = temperatura
+function ultDia(s,k){ for(let i=s.d.length-1;i>=0;i--) if(s.d[i][k]!=null) return s.d[i][0]; return null; }
+const ultBase=()=>Math.max(...EST_ALL.map(s=>ultDia(s,4)??-1));
+function vizinhaComChuva(s,fim){ return EST.filter(x=>x.code!==s.code&&vm(x.code,D.meta.months[D.meta.months.length-1],'prec')!=null&&(ultDia(x,1)??-1)>=fim-3).map(x=>{const k=Math.cos(s.lat*Math.PI/180); return [111.2*Math.hypot(x.lat-s.lat,(x.lon-s.lon)*k),x];}).sort((a,b)=>a[0]-b[0])[0]; }
+function renderAvisoFonte(){
+  const el=$('aviso-fonte'), fim=ultBase(), ate=idxParaData(fim), codes=codigos();
+  el.hidden=!['visao','mensal','serie','espacial','ranking','queimadas','elnino'].includes(S.aba); if(el.hidden) return;
+  let h=`<b>Dados do INMET até ${ate}.</b> O INMET publica o histórico por mês fechado; o mês seguinte entra quando ele libera o pacote.`;
+  if(codes.length===1){ const s=EST.find(x=>x.code===codes[0]), c=ultDia(s,1), t=ultDia(s,4), v=vizinhaComChuva(s,fim);
+    const falhou=(rot,u)=>u==null?`não tem ${rot} no período do painel`:`está sem ${rot} desde ${idxParaData(u+1)}`;
+    const l=[]; if(c==null||c<fim-3) l.push(falhou('leitura de chuva',c)); if(t==null||t<fim-3) l.push(falhou('leitura de temperatura',t));
+    if(l.length) h+=`<br><b>${esc_(s.name)} ${l.join(' e ')}</b> (falha da estação, não do painel).${v?` A estação com chuva em dia mais próxima é <a href="#" id="aviso-viz">${esc_(v[1].name)}</a>, a ${fmt(v[0],0)} km.`:''}`;
+    el.innerHTML=h; const a=$('aviso-viz'); if(a) a.onclick=e=>{ e.preventDefault(); S.est=v[1].code; $('sel-est').value=S.est; atualizarAlertaDados(); render(); };
+    return; }
+  const n=codes.map(c=>EST.find(x=>x.code===c)).filter(s=>(ultDia(s,1)??-1)>=fim-3).length;
+  el.innerHTML=h+` Nesta seleção, ${n} de ${codes.length} estações estão medindo chuva até essa data.`;
+}
 
 // ============ ALERTA DE DADOS ============
 // Apurado sobre a própria base, para o estado e o ano em foco — não é lista fixa.
@@ -1571,6 +1633,7 @@ function render(){
   ['sec-apt-mapa','sec-solos-mapa'].forEach(id=>{const e=document.getElementById(id); if(e) e.style.display = (UF!=='SP') ? 'none' : '';});
   const V=VARS[S.var];
   $('resumo-filtro').textContent=`${nomeEst()} · ${V.rot} · ${S.anos.join(', ')} · ${perTexto()}`;
+  renderAvisoFonte();
   if(S.aba==='visao') renderVisao();
   if(S.aba==='mensal') renderMensal();
   if(S.aba==='serie'){renderSerie();renderDiario();}
@@ -1580,6 +1643,7 @@ function render(){
   if(S.aba==='solos') renderSolos();
   if(S.aba==='previsao') renderPrev();
   if(S.aba==='queimadas'){ renderQueimadas(); if(FOGO.brutos.length) renderFocos(); }
+  if(S.aba==='elnino') renderElNino();
 }
 const DIA_MS=86400000;
 const BASE_DIA_UTC=Date.UTC(2020,0,1);
@@ -1601,7 +1665,9 @@ function renderQueimadas(){
   }
   const serie=s.fma.filter(r=>r[2]!=null);
   if(!serie.length){ cont.innerHTML='<p class="nota">Sem dados de umidade/vento às 13h suficientes para calcular o índice.</p>'; return; }
-  const last=serie[serie.length-1]; const {nome,cor}=classeFmap(last[2]);
+  const last=serie[serie.length-1], fimF=s.fma[s.fma.length-1][0];
+  if(last[0]<fimF-3){ cont.innerHTML=`<p class="nota"><b>FMA+ interrompido em ${idxParaData(last[0])}.</b> O índice depende da chuva e a estação ${esc_(s.name)} deixou de medir chuva. Sem ela o acumulado subiria sem parar e indicaria um perigo falso. O último valor confiável foi ${last[2].toLocaleString('pt-BR')} (${classeFmap(last[2]).nome}). Escolha uma estação vizinha com chuva em dia.</p>`; return; }
+  const {nome,cor}=classeFmap(last[2]);
   const labels=serie.map(r=>idxParaData(r[0]));
   const vals=serie.map(r=>r[2]);
   cont.innerHTML=`
@@ -1937,7 +2003,7 @@ document.addEventListener('change',e=>{
   }
 });
 
-function renderTudo(){ renderVisao();renderMensal();renderSerie();renderDiario();renderMapa();renderMapasCmp();renderRanking();renderAptidao();renderSolos();renderPrev();renderQueimadas(); if(FOGO.brutos.length) renderFocos(); }
+function renderTudo(){ renderVisao();renderMensal();renderSerie();renderDiario();renderMapa();renderMapasCmp();renderRanking();renderAptidao();renderSolos();renderPrev();renderQueimadas();renderElNino(); if(FOGO.brutos.length) renderFocos(); }
 
 function kpi(rot,val,un,cls,dec,ref,invert){
   let d='';
@@ -2316,7 +2382,8 @@ const ESTATICAS=[
  ['.aba[data-aba="solos"]',T('Solos (IAC/Embrapa)','Mapa pedológico de SP e o solo no ponto de cada estação, cruzado com clima e aptidão.')],
  ['.aba[data-aba="previsao"]',T('Previsão INMET','Previsão oficial do INMET para os próximos dias, com alertas de geada, chuva, calor, ar seco e vento. Precisa de acesso ao site do INMET.')],
  ['.aba[data-aba="queimadas"]',T('Queimadas','Risco de incêndio (FMA+), focos de calor do INPE e eventos de fogo ativos do SIPAM perto das fazendas.')],
- ['.aba[data-aba="notas"]',T('Análise e PDF','Escreva sua análise e gere o PDF com os filtros e gráficos atuais.')],
+ ['.aba[data-aba="elnino"]',T('El Niño','Situação do El Niño pela NOAA e o que a safra 2023/24 fez com a chuva e a temperatura em cada estação.')],
+  ['.aba[data-aba="notas"]',T('Análise e PDF','Escreva sua análise e gere o PDF com os filtros e gráficos atuais.')],
  // Visão geral
  ['#kpi-titulo',T('Indicadores','Valores do ano em foco no período filtrado. Abaixo de cada número: diferença para a média dos outros anos, calculada nos mesmos meses.')],
  ['#sec-vg1 h2',T('Chuva acumulada por mês','Barras: chuva de cada mês no ano em foco. Linha tracejada: média do mesmo mês nos outros anos.')],
@@ -2571,6 +2638,88 @@ function renderPrevMapa(){ const canvas=$('mapa-prev'), W=canvas.width,H=canvas.
 $('mapa-prev').addEventListener('mousemove',e=>{ if(!PREV_P) return; const c=$('mapa-prev'); const r=c.getBoundingClientRect(); const x=(e.clientX-r.left)*c.width/r.width, y=(e.clientY-r.top)*c.height/r.height; let best=null,bd=1e9; PREV_P.forEach((p,i)=>{const d=(p.x-x)**2+(p.y-y)**2; if(d<bd){bd=d;best=i;}}); const tip=$('prev-tip'); if(best!=null&&bd<400){const p=PREV_P[best]; tip.style.display='block'; tip.style.left=(e.clientX-r.left)+'px'; tip.style.top=(e.clientY-r.top)+'px'; tip.innerHTML=`<b>${p.r.ico} ${esc_(p.s.name)}</b><br>${fmt(p.r.tmin,0)}° / ${fmt(p.r.tmax,0)}° · umid. mín. ${fmt(p.r.umin,0)}%<br>${esc_(p.r.txt)}`;} else tip.style.display='none'; });
 $('mapa-prev').addEventListener('click',()=>{ if(!PREV_P) return; const tip=$('prev-tip'); if(tip.style.display!=='block') return; const nm=tip.querySelector('b').textContent.replace(/^\S+\s/,''); const p=PREV_P.find(q=>q.s.name===nm); if(p){PV.est=p.s.code;renderPrev();} });
 $('mapa-prev').addEventListener('mouseleave',()=>$('prev-tip').style.display='none');
+
+// ============ EL NIÑO ============
+const ENSO = JSON.parse(document.getElementById('enso-dados').textContent);
+const EN={safra:2023,v:'prec',ord:'chuva',dir:1,P:null};
+const EN_REF=[2020,2021,2022,2024,2025], EN_MES=[9,10,11,0,1,2];
+const enYm=(safra,m)=>`${m>=9?safra:safra+1}-${String(m+1).padStart(2,'0')}`;
+const enSoma=a=>a.reduce((p,q)=>p+q,0), enMedia=a=>enSoma(a)/a.length;
+const enSinal=(x,d)=>x==null?'–':(x>0?'+':'')+fmt(x,d);
+// desvio da safra em relação à média das safras de referência, só nos meses medidos dos dois lados
+function enDesvio(code,v,safra){
+  const min=safra===2026?1:4, meses=[], alvo=[], ref=[];
+  EN_MES.forEach(m=>{ const a=vm(code,enYm(safra,m),v), r=EN_REF.map(y=>vm(code,enYm(y,m),v)).filter(x=>x!=null);
+    if(a!=null&&r.length>=3){ meses.push(m); alvo.push(a); ref.push(enMedia(r)); } });
+  if(meses.length<min) return null;
+  const junta=v==='prec'?enSoma:enMedia, A=junta(alvo), R=junta(ref);
+  const outras=EN_REF.map(y=>meses.map(m=>vm(code,enYm(y,m),v))).filter(l=>l.every(x=>x!=null)).map(junta), ok=outras.length>=3;
+  return {meses,A,R,dif:A-R,pct:v==='prec'&&R?(A/R-1)*100:null,min:ok?Math.min(...outras):null,max:ok?Math.max(...outras):null};
+}
+function enGrupo(codes,v,safra){ const l=codes.map(c=>enDesvio(c,v,safra)).filter(Boolean); if(!l.length) return null;
+  if(codes.length===1) return {...l[0],n:1};
+  return {n:l.length,dif:enMedia(l.map(x=>x.dif)),pct:v==='prec'?enMedia(l.map(x=>x.pct)):null,neg:l.filter(x=>x.dif<0).length}; }
+function enMeses(ms){ return ms.length===6?'out–mar':ms.map(m=>MESES[m].toLowerCase()).join(', '); }
+function enLink(s){ return 'https://www.morfo.rest/el-nino-explorer'+(s?`?lat=${s.lat}&lon=${s.lon}&place=${encodeURIComponent(s.name.replace('Sao Paulo - ',''))}&lang=pt`:'?lang=pt'); }
+function enCard(rot,val,un,cls,sub){ return `<div class="kpi ${cls}"><div class="rot">${rot}</div><div class="val">${val}<small>${un}</small></div><div class="delta neutro">${sub}</div></div>`; }
+function enAbrir(code){ S.est=code; $('sel-est').value=code; atualizarAlertaDados(); render(); $('sec-en-estacao').scrollIntoView({behavior:'smooth',block:'start'}); }
+function enSeg(id,fn){ const bs=[...$(id).querySelectorAll('button')]; bs.forEach(x=>x.onclick=()=>{ fn(x); bs.forEach(y=>y.classList.toggle('on',y===x)); renderEnMapa(); }); }
+function renderElNino(){
+  const codes=codigos(), oni=ENSO.oni||[], b=ENSO.boletim;
+  if(oni.length){ const u=oni[oni.length-1], venc=b&&new Date()>=new Date(b.proximo+'T12:00:00'), dt=x=>x.split('-').reverse().join('/');
+    $('en-agora-desc').innerHTML=b?`Boletim da NOAA de ${dt(b.data)}. ${venc?`<b>Há boletim mais novo, previsto para ${dt(b.proximo)}: confira no link.</b> `:`Próximo em ${dt(b.proximo)}. `}<a href="${b.url}" target="_blank" rel="noopener">Ver o boletim</a>`:'';
+    $('en-kpis-agora').innerHTML=enCard('ONI mais recente',enSinal(u[2],1),'°C','quente',`trimestre ${u[0]} de ${u[1]}`)+(b?b.cards.map(c=>enCard(c.rot,c.val,c.un||'','quente',c.sub)).join(''):'');
+    chart('g-en-oni',{type:'bar',data:{labels:oni.map(o=>`${o[0]} ${o[1]}`),datasets:[{label:'ONI',data:oni.map(o=>o[2]),backgroundColor:oni.map(o=>o[2]>=.5?'#C8553D':o[2]<=-.5?'#6A93B5':'#CFC9B6'),borderRadius:2}]},options:{maintainAspectRatio:false,scales:{y:{grid:gridOpt,title:{display:true,text:'°C'}},x:{grid:{display:false},ticks:{maxTicksLimit:12,maxRotation:0,callback(v,i){return oni[i][0]==='DJF'?oni[i][1]:'';},autoSkip:false}}},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${enSinal(c.raw,2)} °C`}}}}});
+  } else $('en-agora-desc').textContent='Índice da NOAA não carregado nesta versão do painel.';
+  const um=codes.length===1, est=um?EST.find(s=>s.code===codes[0]):null;
+  $('en-est-titulo').textContent=`O que o último El Niño fez aqui · ${nomeEst()}`;
+  const ch=enGrupo(codes,'prec',2023), te=enGrupo(codes,'tmed',2023), ca=enGrupo(codes,'prec',2026), ta=enGrupo(codes,'tmed',2026);
+  const sub=(g,v)=>!g?'sem meses suficientes medidos':um?`${fmt(g.A,v==='prec'?0:1)} contra ${fmt(g.R,v==='prec'?0:1)} ${v==='prec'?'mm':'°C'} · ${enMeses(g.meses)}`:`média de ${g.n} estações`;
+  const cc=(r,g,v)=>enCard(r,g?enSinal(v==='prec'?g.pct:g.dif,v==='prec'?0:1):'–',g?(v==='prec'?'%':'°C'):'',v==='prec'?'chuva':'quente',sub(g,v));
+  $('en-kpis-est').innerHTML=cc('Chuva em 2023/24',ch,'prec')+cc('Temperatura em 2023/24',te,'tmed')+cc('Chuva em 2026/27 até agora',ca,'prec')+cc('Temperatura em 2026/27 até agora',ta,'tmed');
+  let txt='';
+  if(um){
+    if(!ch) txt='<b>Chuva:</b> o pluviômetro desta estação não tem meses suficientes para avaliar 2023/24. ';
+    else if(ch.min==null) txt='<b>Chuva:</b> há desvio calculado, mas faltam safras completas para dizer se ele saiu da variação normal. ';
+    else txt=ch.A<ch.min?`<b>Chuva:</b> 2023/24 ficou abaixo de todas as outras safras comparáveis (a menor teve ${fmt(ch.min,0)} mm nos mesmos meses). `:ch.A>ch.max?`<b>Chuva:</b> 2023/24 ficou acima de todas as outras safras comparáveis (a maior teve ${fmt(ch.max,0)} mm nos mesmos meses). `:`<b>Chuva:</b> 2023/24 ficou dentro da variação das outras safras (${fmt(ch.min,0)} a ${fmt(ch.max,0)} mm nos mesmos meses). `;
+    if(te&&te.min!=null) txt+=te.A>te.max?'<b>Temperatura:</b> foi a safra mais quente entre as comparáveis.':te.A<te.min?'<b>Temperatura:</b> foi a safra mais fria entre as comparáveis.':'<b>Temperatura:</b> ficou dentro da variação das outras safras.';
+  } else if(ch||te) txt=(ch?`<b>Chuva:</b> ${ch.neg} de ${ch.n} estações tiveram menos chuva que a referência em 2023/24. `:'')+(te?`<b>Temperatura:</b> ${te.n-te.neg} de ${te.n} estações ficaram mais quentes.`:'');
+  else txt='Sem meses suficientes medidos nesta seleção.';
+  $('en-leitura').innerHTML=txt;
+  // mesmas estações dos dois lados da comparação em cada mês
+  const refMes=(c,m)=>{ const r=EN_REF.map(y=>vm(c,enYm(y,m),'prec')).filter(x=>x!=null); return r.length>=3?enMedia(r):null; };
+  const par=(safra,m)=>codes.map(c=>[vm(c,enYm(safra,m),'prec'),refMes(c,m)]).filter(p=>p[0]!=null&&p[1]!=null);
+  const med=safra=>EN_MES.map(m=>{ const l=par(safra,m); return l.length?enMedia(l.map(p=>p[0])):null; });
+  const refM=EN_MES.map(m=>{ let l=par(2023,m).map(p=>p[1]); if(!l.length) l=codes.map(c=>refMes(c,m)).filter(x=>x!=null); return l.length?enMedia(l):null; });
+  chart('g-en-mes',{type:'bar',data:{labels:EN_MES.map(m=>MESES[m]),datasets:[{label:'2023/24 (El Niño)',data:med(2023),backgroundColor:'#D99A26',borderRadius:4},{label:'2026/27 até agora',data:med(2026),backgroundColor:'#C8553D',borderRadius:4},{label:'Média das outras safras',data:refM,type:'line',borderColor:'#4A5640',borderDash:[6,4],borderWidth:2,pointRadius:3,pointBackgroundColor:'#4A5640',tension:.3}]},options:{maintainAspectRatio:false,scales:{y:{beginAtZero:true,grid:gridOpt,title:{display:true,text:'Chuva (mm)'}},x:{grid:{display:false}}},plugins:{legend:{position:'bottom'}}}});
+  $('en-explorer').innerHTML=`<a class="btn" href="${enLink(est)}" target="_blank" rel="noopener">${est?`Ver ${esc_(est.name)} no El Niño Explorer`:'Abrir o El Niño Explorer'}</a><div class="nota" style="margin-top:8px">O Explorer, da MORFO, traz cenários para 2026/27 com 44 estações chuvosas de histórico, em células de cerca de 28 km. Complementa esta aba, que só mostra o que foi medido.</div>`;
+  enSeg('seg-en-safra',x=>EN.safra=+x.dataset.s); enSeg('seg-en-var',x=>EN.v=x.dataset.v);
+  renderEnMapa(); renderEnTab(codes);
+}
+const EN_ESC={prec:['#A8622B','#DDB27C','#F4EFE0','#9DBBD6','#33618C'],tmed:['#33618C','#9DBBD6','#F4EFE0','#E9A86A','#B5402B']};
+function enCor(v,t){ const st=EN_ESC[v], x=Math.max(0,Math.min(1,t))*4, i=Math.min(3,Math.floor(x)), f=x-i, a=hex2rgb(st[i]), b=hex2rgb(st[i+1]); return a.map((q,k)=>Math.round(q+(b[k]-q)*f)); }
+function renderEnMapa(){
+  const cv=$('mapa-en'),W=cv.width,H=cv.height,ctx=cv.getContext('2d'),M=mask(W,H),ch=EN.v==='prec',lim=ch?60:2.5,sel=codigos();
+  ctx.fillStyle='#F8F3E3'; ctx.fillRect(0,0,W,H); ctx.beginPath(); M.pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); ctx.fillStyle='#EAE3CD'; ctx.fill(); ctx.strokeStyle='#4A5640'; ctx.lineWidth=2; ctx.stroke();
+  const P=EST.map(s=>{const d=enDesvio(s.code,EN.v,EN.safra); if(!d) return null; const [x,y]=proj(s.lon,s.lat,W,H); return {s,x,y,v:ch?d.pct:d.dif};}).filter(Boolean); EN.P=P;
+  P.forEach(p=>{ const c=enCor(EN.v,(p.v+lim)/(2*lim)), on=sel.length===1&&sel[0]===p.s.code; ctx.beginPath(); ctx.arc(p.x,p.y,on?19:15,0,Math.PI*2); ctx.fillStyle=`rgb(${c.join(',')})`; ctx.fill(); ctx.lineWidth=on?3.5:1.3; ctx.strokeStyle=on?'#D99A26':'#4A5640'; ctx.stroke();
+    const t=enSinal(p.v,ch?0:1); ctx.font='700 10.5px Inter'; ctx.fillStyle=(c[0]*.3+c[1]*.59+c[2]*.11)<135?'#fff':'#1F2A26'; ctx.fillText(t,p.x-ctx.measureText(t).width/2,p.y+4); });
+  $('en-mapa-titulo').textContent=`Desvio por estação · ${ch?'Chuva (%)':'Temperatura (°C)'} · ${EN.safra===2023?'safra 2023/24':'safra 2026/27 até agora'}`;
+  $('en-mapa-cont').textContent=`${P.length} de ${EST.length} estações com dados suficientes`;
+  const lx=26,ly=H-46,lw=210; for(let i=0;i<lw;i++){ ctx.fillStyle=`rgb(${enCor(EN.v,i/lw).join(',')})`; ctx.fillRect(lx+i,ly,1.5,12); }
+  ctx.strokeStyle='#4A5640'; ctx.lineWidth=1; ctx.strokeRect(lx,ly,lw,12); ctx.fillStyle='#1F2A26'; ctx.font='600 11.5px Inter'; const u=ch?'%':' °C', a=`−${fmt(lim,ch?0:1)}${u}`, z=`+${fmt(lim,ch?0:1)}${u}`; ctx.fillText(a,lx,ly+28); ctx.fillText(z,lx+lw-ctx.measureText(z).width,ly+28);
+  ctx.fillText(ch?'menos chuva  |  mais chuva':'mais frio  |  mais quente',lx,ly-8);
+}
+$('mapa-en').addEventListener('click',e=>{ if(!EN.P) return; const c=$('mapa-en'),r=c.getBoundingClientRect(),x=(e.clientX-r.left)*c.width/r.width,y=(e.clientY-r.top)*c.height/r.height; const p=EN.P.map(q=>[(q.x-x)**2+(q.y-y)**2,q]).sort((a,b)=>a[0]-b[0])[0]; if(p&&p[0]<900) enAbrir(p[1].s.code); });
+function renderEnTab(codes){
+  const L=EST.map(s=>{const g=(v,a)=>enDesvio(s.code,v,a),c=g('prec',2023),t=g('tmed',2023),n=g('prec',2026),m=g('tmed',2026); return {s,est:s.name,chuva:c&&c.pct,temp:t&&t.dif,agora:n&&n.pct,tagora:m&&m.dif,c,n};});
+  L.sort((a,b)=>{const x=a[EN.ord],y=b[EN.ord]; if(x==null||y==null) return (x==null)-(y==null); return (typeof x==='string'?x.localeCompare(y):x-y)*EN.dir;});
+  const H=[['est','Estação'],['chuva','Chuva 2023/24'],['temp','Temp. 2023/24'],['agora','Chuva 2026/27 até agora'],['tagora','Temp. 2026/27 até agora']];
+  const cel=(v,d,u,m)=>`<td>${v==null?'<span class="nota">sem dado</span>':`${enSinal(v,d)}${u}${m&&m.length<6?` <span class="nota">(${enMeses(m)})</span>`:''}`}</td>`;
+  $('tab-en').innerHTML='<thead><tr>'+H.map(([k,l])=>`<th data-k="${k}">${l}<span class="ord">${EN.ord===k?(EN.dir>0?'▲':'▼'):'⇅'}</span></th>`).join('')+'<th>Cenário 2026/27</th></tr></thead><tbody>'+L.map(r=>`<tr data-c="${r.s.code}" style="cursor:pointer;${codes.length===1&&codes[0]===r.s.code?'background:#FFF6DD;font-weight:700':''}"><td>${esc_(r.est)}</td>${cel(r.chuva,0,'%',r.c&&r.c.meses)}${cel(r.temp,1,' °C')}${cel(r.agora,0,'%',r.n&&r.n.meses)}${cel(r.tagora,1,' °C')}<td><a href="${enLink(r.s)}" target="_blank" rel="noopener">Explorer</a></td></tr>`).join('')+'</tbody>';
+  $('tab-en').querySelectorAll('th[data-k]').forEach(h=>h.onclick=()=>{const k=h.dataset.k; if(EN.ord===k) EN.dir*=-1; else {EN.ord=k;EN.dir=1;} renderEnTab(codigos());});
+  $('tab-en').querySelectorAll('tbody tr').forEach(l=>l.onclick=e=>{ if(!e.target.closest('a')) enAbrir(l.dataset.c); });
+}
 
 // ============ EXPORT ============
 function exportCSV(){ const codes=codigos(),V=VARS[S.var]; let csv='Ano;'+MESES.join(';')+'\n'; ANOS.forEach(a=>{csv+=a+';'+[...Array(12).keys()].map(m=>{const v=vmG(codes,`${a}-${String(m+1).padStart(2,'0')}`,S.var);return v==null?'':String(v.toFixed(V.dec)).replace('.',',');}).join(';')+'\n';}); const b=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}); const u=URL.createObjectURL(b); const l=document.createElement('a'); l.href=u; l.download=`inmet_sp_${S.var}_${nomeEst().replace(/[^\w]+/g,'_')}.csv`; l.click(); }
